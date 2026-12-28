@@ -1,4 +1,4 @@
-const prisma = require("./query");
+const prisma = require("../lib/prisma.js");
 const { faker } = require("@faker-js/faker");
 const util = require("../lib/passwordUtils");
 
@@ -138,7 +138,7 @@ const populateDb = async () => {
     await createNewComments(40);
     await createNewLikes(1);
 
-    // console.log("Database has been populated");
+    console.log("Database has been populated");
   } catch (error) {
     if (
       error.name == "PrismaClientKnownRequestError" &&

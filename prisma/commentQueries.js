@@ -1,4 +1,4 @@
-const prisma = require("./query");
+const prisma = require("../lib/prisma.js");
 
 exports.editComment = async (commentId, userId, content) => {
   return await prisma.comments.update({

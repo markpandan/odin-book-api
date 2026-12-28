@@ -1,4 +1,4 @@
-const prisma = require("./query");
+const prisma = require("../lib/prisma.js");
 
 exports.postNewChat = async (userIds) => {
   userIds = userIds.map((id) => ({ id }));

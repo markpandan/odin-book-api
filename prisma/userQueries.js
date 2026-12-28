@@ -1,4 +1,4 @@
-const prisma = require("./query");
+const prisma = require("../lib/prisma.js");
 const util = require("../lib/passwordUtils");
 
 exports.createNewUser = async (usersFields) => {
