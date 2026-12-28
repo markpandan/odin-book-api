@@ -1,4 +1,4 @@
-const prisma = require("./query");
+const prisma = require("../lib/prisma.js");
 
 exports.getSomePosts = async (userId, start, length, relationUserId = "") => {
   const posts = await prisma.posts.findMany({

@@ -4,7 +4,7 @@
   "description": "",
   "main": "app.js",
   "scripts": {
-    "build": "npx prisma migrate dev --name init && node prisma/seeds.js",
+    "build": "npx prisma migrate dev --name init && npx prisma generate && node prisma/seeds.js",
     "server": "node --watch app.js",
     "test": "jest"
   },
@@ -22,11 +22,15 @@
   "homepage": "https://github.com/markpandan/my-express-template#readme",
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",
+    "@types/node": "^26.6.12",
     "jest": "^30.5.2",
     "prisma": "7.10.1",
-    "supertest": "^7.3.2"
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   },
   "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "@socket.io/cluster-adapter": "^0.3.0",
     "bcryptjs": "^3.0.3",
@@ -40,6 +44,7 @@
     "multer": "^2.5.0",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
+    "pg": "^8.23.1",
     "sharp": "^0.35.6",
     "socket.io": "^4.8.4"
   },
@@ -49,5 +54,11 @@
     "minimatch": "^11.0.28",
     "mysql2": "^3.27.0",
     "tar": "^8.2.3"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "@prisma/engines@7.10.1": true,
+    "esbuild@0.28.2": true,
+    "prisma@7.10.1": true
   }
 }

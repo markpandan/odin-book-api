@@ -1,4 +1,4 @@
-const prisma = require("./query");
+const prisma = require("../lib/prisma.js");
 
 exports.deleteLike = async (likeId, userId) => {
   return await prisma.likes.delete({
