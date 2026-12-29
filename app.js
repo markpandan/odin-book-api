@@ -8,7 +8,9 @@ const { socketServer, socketConnections } = require("./config/socket");
 
 require("dotenv").config();
 
-if (cluster.isPrimary) {
+const enableCluster = process.env.ENABLE_CLUSTER !== "false";
+
+if (cluster.isPrimary && enableCluster) {
   const numCPUs = availableParallelism();
   for (let i = 0; i < numCPUs; i++) {
     cluster.fork({
@@ -23,12 +25,16 @@ const app = express();
 const server = createServer(app);
 const io = socketServer(server);
 
-app.use(cors());
+app.use(cors({ origin: process.env.ALLOWED_URL }));
 
 require("./config/passport");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "ok" });
+});
 
 const usersRoute = require("./routes/UsersRoute");
 app.use("/users", usersRoute);

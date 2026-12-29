@@ -4,9 +4,12 @@ const { Server } = require("socket.io");
 let io;
 
 exports.socketServer = (server) => {
+  const enableCluster = process.env.ENABLE_CLUSTER !== "false";
+  const adapter = enableCluster ? createAdapter() : undefined;
+
   io = new Server(server, {
     connectionStateRecovery: {},
-    adapter: createAdapter(),
+    ...(adapter ? { adapter } : {}),
     cors: {
       origin: process.env.ALLOWED_URL,
     },
